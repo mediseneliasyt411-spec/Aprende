@@ -1,0 +1,5 @@
+out/
+*.class
+__pycache__/
+datos/progreso_*.json
+.DS_Store
