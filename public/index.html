@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kit: aprende a programar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f5f3;--card:#fff;--ink:#1c2733;--muted:#566874;--line:#cfe3df;--blue:#2f6fe4;--soft:#dbe8ff;--yellow:#f6c744;--green:#138a4e;--gsoft:#d8f5e4;--red:#c93232;--rsoft:#fde1e1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a22;--card:#172630;--ink:#eaf2f6;--muted:#9bb0bd;--line:#26404d;--blue:#3b72e0;--soft:#1d3157;--green:#4ad28a;--gsoft:#12372a;--red:#f08080;--rsoft:#3f1f24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a22;--card:#172630;--ink:#eaf2f6;--muted:#9bb0bd;--line:#26404d;--blue:#3b72e0;--soft:#1d3157;--green:#4ad28a;--gsoft:#12372a;--red:#f08080;--rsoft:#3f1f24;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;line-height:1.45}
+#app{max-width:480px;margin:0 auto;padding:14px 16px 32px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.brand{font-weight:800;font-size:20px;margin-right:auto}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.icon{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.sel{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:12px}
+.hero{display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px 0 18px}
+.kit{width:150px;height:150px}
+.mini .kit{width:56px;height:56px}
+.kit.talk{animation:bob .45s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.kit.talk{animation:none}}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 16px;text-align:center}
+.pill{background:var(--ink);color:var(--bg);border-radius:99px;padding:2px 12px;font-size:13px}
+.pill[hidden]{display:none}
+.lesson{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.lesson .em{font-size:28px}
+.lesson b{display:block;font-size:18px;font-weight:800}
+.lesson small{color:var(--muted)}
+.lesson .st{margin-left:auto;font-weight:800;color:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+h2{font-size:20px;line-height:1.25;margin:0 0 10px;font-weight:800}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;overflow-x:auto;font:600 14px/1.5 ui-monospace,Menlo,Consolas,monospace;text-align:left}
+.hint{color:var(--muted);font-size:14px;margin:12px 0 8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px}
+.opt.on{background:var(--soft);border-color:var(--blue)}
+.opt.on b{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt.ok{background:var(--gsoft);border-color:var(--green)}
+.opt.bad{background:var(--rsoft);border-color:var(--red)}
+.btn{display:block;width:100%;background:var(--blue);color:#fff;border:0;border-radius:16px;padding:14px;font-weight:800;font-size:17px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);margin-top:10px}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bar{flex:1;height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yellow);border-radius:99px;transition:width .3s}
+.x{background:none;border:0;font-size:20px;padding:2px 6px}
+.fb{display:flex;gap:10px;align-items:center;border-radius:16px;padding:10px 12px;margin-bottom:14px}
+.fb.g{background:var(--gsoft)}.fb.r{background:var(--rsoft)}
+.fb p{margin:0}
+.big{font-size:44px;font-weight:800;margin:0}
+.ed{display:block;width:100%;min-height:200px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px;font:600 16px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical;tab-size:4}
+.ed:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.lv{font-size:18px;font-weight:800;margin:20px 0 8px}
+.lv small{color:var(--muted);font-weight:600;font-size:14px;margin-left:8px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const P=(py,java,js)=>({py,java,js});
+const LANGS={py:{n:'Python',e:'🐍',d:'El más fácil para empezar'},java:{n:'Java',e:'☕',d:'Muy usado en la escuela y en empresas'},js:{n:'JavaScript',e:'🟨',d:'El lenguaje de las páginas web'}};
+const EXC=P('try:\n    x = 10 / 0\nexcept ZeroDivisionError:\n    print("Error")\nfinally:\n    print("Fin")','try {\n    int x = 10 / 0;\n} catch (ArithmeticException e) {\n    System.out.println("Error");\n} finally {\n    System.out.println("Fin");\n}','try {\n  JSON.parse("{");\n} catch (e) {\n  console.log("Error");\n} finally {\n  console.log("Fin");\n}');
+const CLS=P('class Perro:\n    def __init__(self, nombre):\n        self.nombre = nombre\n\np = Perro("Rex")\nprint(p.nombre)','class Perro {\n    String nombre;\n    Perro(String nombre) {\n        this.nombre = nombre;\n    }\n}\n// en main:\nPerro p = new Perro("Rex");\nSystem.out.println(p.nombre);','class Perro {\n  constructor(nombre) {\n    this.nombre = nombre;\n  }\n}\nconst p = new Perro("Rex");\nconsole.log(p.nombre);');
+const FACT=P('def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(4))','static int fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n// fact(4)','function fact(n) {\n  if (n <= 1) return 1;\n  return n * fact(n - 1);\n}\nconsole.log(fact(4));');
+const NEST=P('for i in range(n):\n    for j in range(n):\n        print(i, j)','for (int i = 0; i < n; i++) {\n    for (int j = 0; j < n; j++) {\n        System.out.println(i + " " + j);\n    }\n}','for (let i = 0; i < n; i++) {\n  for (let j = 0; j < n; j++) {\n    console.log(i, j);\n  }\n}');
+const PILA=P('pila = []\npila.append(1)\npila.append(2)\npila.append(3)\nprint(pila.pop())','Deque<Integer> pila = new ArrayDeque<>();\npila.push(1);\npila.push(2);\npila.push(3);\nSystem.out.println(pila.pop());','const pila = [];\npila.push(1);\npila.push(2);\npila.push(3);\nconsole.log(pila.pop());');
+const BO=['O(1)','O(log n)','O(n)','O(n²)'];
+const OPC=['Guarda 15 en una variable llamada edad','Muestra 15 en pantalla','Compara si edad vale 15','Borra la variable edad'];
+const L=[
+{id:'var',e:'📦',t:'Variables',s:'Guardar datos con nombre',
+ i:'Una variable es como una cajita con etiqueta: guarda un dato para usarlo después.',
+ n:P('En Python no declaras el tipo: escribes el nombre, un igual y el valor.','En Java declaras el tipo (int, String) y cada línea termina con punto y coma.','En JavaScript se declara con let (puede cambiar) o const (no cambia).'),
+ c:P('edad = 15\nnombre = "Ana"\nprint(nombre, edad)','int edad = 15;\nString nombre = "Ana";\nSystem.out.println(nombre + " " + edad);','let edad = 15;\nconst nombre = "Ana";\nconsole.log(nombre, edad);'),
+ qs:[
+ {q:'¿Qué hace esta línea?',c:P('edad = 15','int edad = 15;','let edad = 15;'),o:OPC,a:0,w:'Un solo igual no compara: asigna. Guarda el valor 15 en la cajita “edad”.'},
+ {q:'¿Cuánto vale x al final?',c:P('x = 2\nx = x + 3','int x = 2;\nx = x + 3;','let x = 2;\nx = x + 3;'),o:['2','3','5','23'],a:2,w:'Primero x vale 2; luego se reemplaza por 2 más 3, o sea 5.'},
+ {q:'¿Qué tipo de dato guarda esta variable?',c:P('nombre = "Ana"','String nombre = "Ana";','let nombre = "Ana";'),o:['Un número entero','Un texto','Verdadero o falso','Una lista'],a:1,w:'Lo que va entre comillas es texto, también llamado cadena.'}]},
+{id:'if',e:'🔀',t:'Condicionales',s:'Tomar decisiones con if',
+ i:'Un if deja que el programa decida: si la condición es verdadera hace algo; si no, hace otra cosa con else.',
+ n:P('En Python el bloque se marca con dos puntos y sangría.','En Java la condición va entre paréntesis y el bloque entre llaves.','En JavaScript es igual que en Java: paréntesis y llaves.'),
+ c:P('edad = 20\nif edad >= 18:\n    print("Mayor")\nelse:\n    print("Menor")','int edad = 20;\nif (edad >= 18) {\n    System.out.println("Mayor");\n} else {\n    System.out.println("Menor");\n}','let edad = 20;\nif (edad >= 18) {\n  console.log("Mayor");\n} else {\n  console.log("Menor");\n}'),
+ qs:[
+ {q:'¿Qué imprime este código?',c:P('edad = 16\nif edad >= 18:\n    print("Mayor")\nelse:\n    print("Menor")','int edad = 16;\nif (edad >= 18) {\n    System.out.println("Mayor");\n} else {\n    System.out.println("Menor");\n}','let edad = 16;\nif (edad >= 18) {\n  console.log("Mayor");\n} else {\n  console.log("Menor");\n}'),o:['Mayor','Menor','Mayor y Menor','Nada'],a:1,w:'16 no es mayor o igual a 18, así que se ejecuta el else.'},
+ {q:'¿Qué operador compara si dos valores son iguales?',o:['!=','=>','=','=='],a:3,w:'Un igual asigna un valor y dos iguales comparan. El símbolo != significa “distinto”.'},
+ {q:'¿Cuándo se ejecuta el bloque else?',o:['Siempre','Nunca','Cuando la condición del if es falsa','Cuando la condición del if es verdadera'],a:2,w:'El else es el plan B: solo corre si el if no se cumplió.'}]},
+{id:'for',e:'🔁',t:'Ciclos',s:'Repetir sin copiar y pegar',
+ i:'Un ciclo repite instrucciones sin que las copies varias veces.',
+ n:P('En Python, for recorre una secuencia como range(3).','En Java el for lleva inicio, condición y paso, todo en una línea.','En JavaScript el for se escribe igual que en Java.'),
+ c:P('for i in range(3):\n    print("Hola", i)','for (int i = 0; i < 3; i++) {\n    System.out.println("Hola " + i);\n}','for (let i = 0; i < 3; i++) {\n  console.log("Hola", i);\n}'),
+ qs:[
+ {q:'¿Qué imprime este código?',c:P('for i in range(3):\n    print(i)','for (int i = 0; i < 3; i++) {\n    System.out.println(i);\n}','for (let i = 0; i < 3; i++) {\n  console.log(i);\n}'),o:['0 1 2','1 2 3','0 1 2 3','3 3 3'],a:0,w:'Cuenta desde 0 y se detiene antes del 3: imprime 0, 1 y 2.'},
+ {q:'¿Para qué sirve un ciclo?',o:['Repetir instrucciones varias veces','Guardar un dato','Comparar dos valores','Terminar el programa'],a:0,w:'Escribes la instrucción una vez y se repite las veces que necesites.'},
+ {q:'¿Cuántas veces se imprime “Hola”?',c:P('for i in range(5):\n    print("Hola")','for (int i = 0; i < 5; i++) {\n    System.out.println("Hola");\n}','for (let i = 0; i < 5; i++) {\n  console.log("Hola");\n}'),o:['4','5','6','Infinitas'],a:1,w:'Con cinco vueltas, de la 0 a la 4, el cuerpo corre 5 veces.'}]},
+{id:'fn',e:'🧩',t:'Funciones',s:'Reutilizar código con nombre',
+ i:'Una función es un bloque de código con nombre que puedes usar cada vez que lo necesites.',
+ n:P('En Python se crea con def.','En Java va dentro de una clase e indica el tipo que devuelve, como int.','En JavaScript se crea con la palabra function.'),
+ c:P('def doble(n):\n    return n * 2\n\nprint(doble(4))','static int doble(int n) {\n    return n * 2;\n}\n// doble(4) devuelve 8','function doble(n) {\n  return n * 2;\n}\nconsole.log(doble(4));'),
+ qs:[
+ {q:'¿Qué es una función?',o:['Un tipo de variable','Un error del programa','Un bloque de código con nombre que se puede reutilizar','Un comentario'],a:2,w:'Defines el código una vez y lo llamas las veces que quieras.'},
+ {q:'¿Qué resultado produce doble(4)?',c:P('def doble(n):\n    return n * 2','static int doble(int n) {\n    return n * 2;\n}','function doble(n) {\n  return n * 2;\n}'),o:['2','4','8','n'],a:2,w:'La función multiplica el valor por 2, y 4 por 2 es 8.'},
+ {q:'¿Para qué sirve return?',o:['Devolver un resultado a quien llamó la función','Repetir la función','Borrar la función','Imprimir en pantalla'],a:0,w:'Return entrega el resultado para que lo puedas guardar o usar después.'}]},
+{id:'lst',lv:2,e:'📚',t:'Listas y arreglos',s:'Guardar muchos datos juntos',
+ i:'Una lista guarda varios datos en orden. Cada uno tiene una posición, llamada índice, y el primero es el 0.',
+ n:P('En Python las listas crecen solas: usa append para agregar.','En Java un arreglo tiene tamaño fijo; para que crezca se usa ArrayList.','En JavaScript los arreglos crecen con push.'),
+ c:P('nums = [10, 20, 30]\nprint(nums[0])','int[] nums = {10, 20, 30};\nSystem.out.println(nums[0]);','const nums = [10, 20, 30];\nconsole.log(nums[0]);'),
+ qs:[
+ {q:'¿Qué imprime este código?',c:P('nums = [10, 20, 30]\nprint(nums[1])','int[] nums = {10, 20, 30};\nSystem.out.println(nums[1]);','const nums = [10, 20, 30];\nconsole.log(nums[1]);'),o:['10','20','30','Error'],a:1,w:'El índice empieza en 0, así que la posición 1 es el segundo elemento: 20.'},
+ {q:'¿Cuántos elementos hay al final?',c:P('nums = [10, 20, 30]\nnums.append(40)\nprint(len(nums))','List<Integer> nums = new ArrayList<>(List.of(10, 20, 30));\nnums.add(40);\nSystem.out.println(nums.size());','const nums = [10, 20, 30];\nnums.push(40);\nconsole.log(nums.length);'),o:['3','4','40','Error'],a:1,w:'Había 3 y se agregó 1 al final, así que ahora hay 4.'},
+ {q:'¿Cuánto vale total al terminar?',c:P('total = 0\nfor n in [1, 2, 3]:\n    total += n\nprint(total)','int total = 0;\nfor (int n : new int[]{1, 2, 3}) {\n    total += n;\n}\nSystem.out.println(total);','let total = 0;\nfor (const n of [1, 2, 3]) {\n  total += n;\n}\nconsole.log(total);'),o:['3','5','6','123'],a:2,w:'El ciclo acumula 1 más 2 más 3, y eso da 6.'}]},
+{id:'exc',lv:2,e:'🛡️',t:'Excepciones',s:'Manejar errores sin que se caiga',
+ i:'Una excepción es un error que ocurre mientras el programa corre. Con try y catch la atrapas y reaccionas, en lugar de dejar que el programa se caiga.',
+ n:P('En Python se usa try y except, y finally corre siempre.','En Java se usa try y catch, y también finally.','En JavaScript dividir entre 0 no falla (da Infinity), pero try y catch atrapan otros errores, como un JSON mal escrito.'),
+ c:EXC,
+ qs:[
+ {q:'¿Qué imprime este código?',c:EXC,o:['Error y luego Fin','Solo Error','Solo Fin','Nada'],a:0,w:'Falla el try, se ejecuta el manejador del error y al final corre el finally.'},
+ {q:'¿Para qué sirve try y catch?',o:['Repetir código','Atrapar un error para que el programa no se caiga','Declarar variables','Comparar valores'],a:1,w:'Permiten manejar el error y seguir ejecutando el programa de forma controlada.'},
+ {q:'¿Cuándo se ejecuta el bloque finally?',o:['Solo si hubo un error','Solo si no hubo error','Siempre, haya error o no','Nunca'],a:2,w:'Finally se usa para tareas de limpieza, como cerrar un archivo, y corre en cualquier caso.'}]},
+{id:'oop',lv:3,e:'🏗️',t:'Clases y objetos',s:'Programación orientada a objetos',
+ i:'Una clase es un molde y un objeto es una pieza creada con ese molde. Junta datos (atributos) y acciones (métodos) en un solo lugar.',
+ n:P('En Python el constructor es __init__ y el objeto actual se llama self.','En Java el constructor se llama igual que la clase y el objeto actual es this.','En JavaScript se usa class con constructor y this, parecido a Java.'),
+ c:CLS,
+ qs:[
+ {q:'¿Qué es una clase?',o:['Un molde para crear objetos','Una variable de texto','Un tipo de error','Un ciclo'],a:0,w:'La clase define cómo serán los objetos; cada objeto es una copia con sus propios datos.'},
+ {q:'¿Qué imprime este código?',c:CLS,o:['Perro','nombre','Rex','Error'],a:2,w:'Se crea un Perro con el nombre “Rex” y se imprime su atributo nombre.'},
+ {q:'¿Qué concepto deja que una clase hija reutilice lo de su clase padre?',o:['Encapsulamiento','Herencia','Sobrecarga','Compilación'],a:1,w:'En la herencia, la hija recibe atributos y métodos del padre y puede agregar o cambiar los suyos.'}]},
+{id:'rec',lv:3,e:'🪞',t:'Recursión',s:'Funciones que se llaman a sí mismas',
+ i:'Una función recursiva se llama a sí misma para resolver un problema más pequeño. Necesita un caso base que detenga las llamadas.',
+ n:P('Python limita la recursión a unas mil llamadas.','En Java una recursión sin fin termina en StackOverflowError.','En JavaScript una recursión sin fin lanza un error por exceso de pila.'),
+ c:FACT,
+ qs:[
+ {q:'¿Qué necesita una función recursiva para no repetirse sin fin?',o:['Un caso base','Más variables','Un ciclo for','Una clase'],a:0,w:'El caso base es la condición donde la función ya no se llama a sí misma.'},
+ {q:'¿Cuánto da fact(4)?',c:FACT,o:['10','16','24','120'],a:2,w:'4 por 3 por 2 por 1 es 24: cada llamada multiplica n por el factorial del número anterior.'},
+ {q:'¿Qué pasa si falta el caso base?',o:['Devuelve 0','Se llena la pila de llamadas y el programa falla','Se ejecuta una sola vez','El compilador lo corrige'],a:1,w:'Cada llamada ocupa memoria en la pila; sin caso base se llena y ocurre un desbordamiento.'}]},
+{id:'big',lv:3,e:'⏱️',t:'Complejidad (Big O)',s:'Qué tan rápido crece un algoritmo',
+ i:'La notación Big O describe cómo crece el tiempo de un algoritmo cuando aumentan los datos. No mide segundos: mide el crecimiento.',
+ n:P('Esto aplica igual en Python.','Esto aplica igual en Java.','Esto aplica igual en JavaScript.'),
+ c:NEST,
+ qs:[
+ {q:'Buscar un valor recorriendo una lista de n elementos uno por uno. ¿Qué complejidad tiene?',o:BO,a:2,w:'En el peor caso revisas los n elementos, así que crece de forma lineal: O(n).'},
+ {q:'La búsqueda binaria en una lista ordenada divide el problema a la mitad cada vez. ¿Qué complejidad tiene?',o:BO,a:1,w:'Cada paso descarta la mitad de los datos, por eso es logarítmica: O(log n).'},
+ {q:'¿Qué complejidad tiene este código?',c:NEST,o:BO,a:3,w:'El ciclo interno corre n veces por cada vuelta del externo: n por n, o sea O(n²).'}]},
+{id:'ds',lv:3,e:'🥞',t:'Pilas y colas',s:'Estructuras de datos clásicas',
+ i:'Una pila es como una torre de platos: el último que entra es el primero que sale (LIFO). Una cola es como una fila: el primero que entra es el primero que sale (FIFO).',
+ n:P('En Python una lista sirve como pila con append y pop.','En Java se usa ArrayDeque para pilas y colas.','En JavaScript un arreglo sirve como pila con push y pop.'),
+ c:PILA,
+ qs:[
+ {q:'¿Qué significa LIFO?',o:['El primero en entrar es el primero en salir','El último en entrar es el primero en salir','Se ordena de menor a mayor','Se guarda sin repetir'],a:1,w:'LIFO es el comportamiento de una pila: sale primero lo último que se agregó.'},
+ {q:'¿Qué imprime este código?',c:PILA,o:['1','2','3','Error'],a:2,w:'En una pila sale primero el último que entró: el 3.'},
+ {q:'Un sistema atiende a los clientes en el orden en que llegaron. ¿Qué estructura usa?',o:['Pila','Cola','Árbol','Diccionario'],a:1,w:'Una cola: el primero en llegar es el primero en ser atendido.'}]}
+];
+
+const RETOS=[
+{id:'sum',e:'➕',t:'Suma de dos números',lv:1,x:30,fn:'suma',d:'Escribe la función suma(a, b) que devuelva la suma de a y b.',
+ tests:[['3, 4','7'],['-1, 1','0'],['10, 5','15']],
+ st:P('def suma(a, b):\n    # tu código aquí\n    pass\n','static int suma(int a, int b) {\n    // tu código aquí\n    return 0;\n}\n','function suma(a, b) {\n  // tu código aquí\n}\n'),
+ sol:P('def suma(a, b):\n    return a + b','static int suma(int a, int b) {\n    return a + b;\n}','function suma(a, b) {\n  return a + b;\n}')},
+{id:'if',e:'🔀',t:'Mayor o menor de edad',lv:1,x:40,fn:'clasificar',d:'Escribe clasificar(edad): devuelve “Mayor” si edad es 18 o más, y “Menor” en otro caso.',
+ tests:[['20','Mayor'],['17','Menor'],['18','Mayor']],
+ st:P('def clasificar(edad):\n    # tu código aquí\n    pass\n','static String clasificar(int edad) {\n    // tu código aquí\n    return "";\n}\n','function clasificar(edad) {\n  // tu código aquí\n}\n'),
+ sol:P('def clasificar(edad):\n    if edad >= 18:\n        return "Mayor"\n    return "Menor"','static String clasificar(int edad) {\n    if (edad >= 18) {\n        return "Mayor";\n    }\n    return "Menor";\n}','function clasificar(edad) {\n  if (edad >= 18) {\n    return "Mayor";\n  }\n  return "Menor";\n}')},
+{id:'for',e:'🔁',t:'Suma con un ciclo',lv:2,x:50,fn:'total',d:'Escribe total(n): con un ciclo suma los números de 1 a n. Ejemplo: total(5) da 15.',
+ tests:[['5','15'],['1','1'],['10','55']],
+ st:P('def total(n):\n    # tu código aquí\n    pass\n','static int total(int n) {\n    // tu código aquí\n    return 0;\n}\n','function total(n) {\n  // tu código aquí\n}\n'),
+ sol:P('def total(n):\n    s = 0\n    for i in range(1, n + 1):\n        s += i\n    return s','static int total(int n) {\n    int s = 0;\n    for (int i = 1; i <= n; i++) {\n        s += i;\n    }\n    return s;\n}','function total(n) {\n  let s = 0;\n  for (let i = 1; i <= n; i++) {\n    s += i;\n  }\n  return s;\n}')},
+{id:'pal',e:'🔤',t:'¿Es palíndromo?',lv:2,x:60,fn:'palindromo',d:'Escribe palindromo(s): devuelve verdadero si el texto se lee igual al derecho y al revés.',
+ tests:[['"ana"','true'],['"hola"','false'],['"reconocer"','true']],
+ st:P('def palindromo(s):\n    # tu código aquí\n    pass\n','static boolean palindromo(String s) {\n    // tu código aquí\n    return false;\n}\n','function palindromo(s) {\n  // tu código aquí\n}\n'),
+ sol:P('def palindromo(s):\n    return s == s[::-1]','static boolean palindromo(String s) {\n    return new StringBuilder(s).reverse().toString().equals(s);\n}','function palindromo(s) {\n  return s === s.split("").reverse().join("");\n}')},
+{id:'fact',e:'🪞',t:'Factorial recursivo',lv:3,x:80,fn:'fact',rec:true,d:'Escribe fact(n) usando recursión (la función debe llamarse a sí misma). Ejemplo: fact(4) da 24.',
+ tests:[['4','24'],['0','1'],['5','120']],
+ st:P('def fact(n):\n    # tu código aquí\n    pass\n','static int fact(int n) {\n    // tu código aquí\n    return 0;\n}\n','function fact(n) {\n  // tu código aquí\n}\n'),
+ sol:P('def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)','static int fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}','function fact(n) {\n  if (n <= 1) return 1;\n  return n * fact(n - 1);\n}')},
+{id:'fib',e:'🐚',t:'Fibonacci',lv:3,x:80,fn:'fib',d:'Escribe fib(n): devuelve el n-ésimo número de Fibonacci (0, 1, 1, 2, 3, 5…). Ejemplo: fib(10) da 55.',
+ tests:[['0','0'],['1','1'],['10','55'],['20','6765']],
+ st:P('def fib(n):\n    # tu código aquí\n    pass\n','static int fib(int n) {\n    // tu código aquí\n    return -1;\n}\n','function fib(n) {\n  // tu código aquí\n}\n'),
+ sol:P('def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a','static int fib(int n) {\n    int a = 0, b = 1;\n    for (int i = 0; i < n; i++) {\n        int t = a + b;\n        a = b;\n        b = t;\n    }\n    return a;\n}','function fib(n) {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) {\n    [a, b] = [b, a + b];\n  }\n  return a;\n}')}
+];
+const mkExam=()=>({id:'exam',lv:3,t:'Examen final',qs:L.map(l=>l.qs[Math.floor(Math.random()*l.qs.length)]).sort(()=>Math.random()-.5)});
+let done={};try{done=JSON.parse(localStorage.getItem('kit-progreso')||'{}')}catch(e){}
+let COLA=Promise.resolve();
+let USER='',SRV=false,REC=null,CAP={ok:false,python:false,jdk:false,persist:false,nube:false};
+const save=()=>{try{localStorage.setItem('kit-progreso-'+USER,JSON.stringify(done))}catch(e){}
+ if(USER&&CAP.persist){const cuerpo=JSON.stringify(done);COLA=COLA.then(()=>API('/api/progreso?usuario='+encodeURIComponent(USER),{method:'PUT',body:cuerpo})).catch(()=>{});return COLA}
+ return Promise.resolve()};
+let S={v:'lang',g:null,l:0,q:0,sel:null,chk:false,score:0},voz=false,hablando=false,voces=[],vozSel=null;
+const app=document.getElementById('app'),LET='ABCD';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const key=l=>S.g+'-'+l.id;
+const cur=()=>S.ex||L[S.l];
+const NIV=[['Básico','Primeros pasos'],['Intermedio','Datos y errores'],['Avanzado','Diseño y algoritmos']];
+const xp=()=>done._xp||0;
+const rango=()=>{const x=xp();return x<100?'Aprendiz':x<300?'Programador':x<600?'Ingeniero':'Maestro'};
+
+/* ---------- Voz: elige la mejor voz en español instalada ---------- */
+function cargarVoces(){
+ try{
+  const sc=v=>{const n=v.name.toLowerCase();let s=0;
+   if(/natural|neural|online|premium|enhanced|mejorad|wavenet/.test(n))s+=5;
+   if(/google/.test(n))s+=3;
+   if(/^es[-_](mx|us|419)/i.test(v.lang))s+=2;else if(/^es[-_]es/i.test(v.lang))s+=1;
+   if(v.localService===false)s+=1;return s};
+  voces=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>sc(b)-sc(a));
+  let g=null;try{g=localStorage.getItem('kit-voz')}catch(e){}
+  vozSel=voces.find(v=>v.name===g)||voces[0]||null;
+ }catch(e){voces=[];vozSel=null}
+}
+if('speechSynthesis' in window){cargarVoces();speechSynthesis.onvoiceschanged=()=>{cargarVoces();if(voz)render()}}
+function limpiar(t){
+ return t.replace(/\([^)]*\)/g,' ').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'')
+  .replace(/>=/g,' mayor o igual a ').replace(/!=/g,' distinto de ').replace(/=>/g,' ').replace(/==/g,' ').replace(/=/g,' igual ')
+  .replace(/\+/g,' más ').replace(/[“”"]/g,'').replace(/\s+/g,' ').trim();
+}
+function say(t){
+ if(!voz||!('speechSynthesis' in window))return;
+ try{
+  speechSynthesis.cancel();
+  const txt=limpiar(t),partes=(txt.match(/[^.!?]+[.!?]*/g)||[txt]).map(s=>s.trim()).filter(Boolean);
+  partes.forEach((p,k)=>{
+   const u=new SpeechSynthesisUtterance(p);
+   u.lang=vozSel?vozSel.lang:'es-MX';if(vozSel)u.voice=vozSel;
+   u.rate=1;u.pitch=1.05;
+   if(k===0)u.onstart=()=>{hablando=true;sync()};
+   if(k===partes.length-1)u.onend=u.onerror=()=>{hablando=false;sync()};
+   speechSynthesis.speak(u);
+  });
+ }catch(e){}
+}
+function sync(){
+ const p=document.querySelector('.pill'),m=document.querySelector('.hero .kit, .fb .kit');
+ if(p)p.hidden=!hablando;if(m)m.classList.toggle('talk',hablando);
+}
+
+/* ---------- Kit, el zorro programador ---------- */
+function kit(m){
+ const mouth={happy:'M88 134Q100 148 112 134',ok:'M92 137Q100 142 108 137',sad:'M90 145Q100 133 110 145'}[m||'ok'];
+ return `<svg class="kit" viewBox="0 0 200 200" role="img" aria-label="Kit, un zorro con sudadera azul"><path d="M44 200Q50 156 100 156Q150 156 156 200Z" fill="#2f6fe4"/><text x="100" y="188" text-anchor="middle" font-family="monospace" font-weight="800" font-size="20" fill="#fff">&lt;/&gt;</text><path d="M50 72L58 14L100 52Z" fill="#e8742a"/><path d="M150 72L142 14L100 52Z" fill="#e8742a"/><path d="M60 58L64 34L84 52Z" fill="#f6b48a"/><path d="M140 58L136 34L116 52Z" fill="#f6b48a"/><ellipse cx="100" cy="100" rx="60" ry="50" fill="#ee7b30"/><path d="M100 152Q58 148 42 108Q72 120 100 124Q128 120 158 108Q142 148 100 152Z" fill="#fff6ec"/><circle cx="76" cy="94" r="7" fill="#2a1f1f"/><circle cx="124" cy="94" r="7" fill="#2a1f1f"/><circle cx="78" cy="91" r="2.5" fill="#fff"/><circle cx="126" cy="91" r="2.5" fill="#fff"/><ellipse cx="100" cy="124" rx="8" ry="5.5" fill="#2a1f1f"/><path d="${mouth}" fill="none" stroke="#2a1f1f" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+}
+const hero=(m,txt)=>`<div class="hero">${kit(m)}<span class="pill" hidden>Kit está hablando…</span><div class="bubble">${txt}</div></div>`;
+
+/* ---------- Pantallas ---------- */
+function langs(){
+ return hero('happy','¡Hola! Soy Kit, tu tutor de programación. Empezamos desde cero, paso a paso. ¿Qué lenguaje quieres aprender?')+
+ Object.keys(LANGS).map(k=>{const c=L.filter(l=>done[k+'-'+l.id]!=null).length,g=LANGS[k];
+  return `<button class="lesson" data-act="setlang" data-k="${k}"><span class="em">${g.e}</span><span><b>${g.n}</b><small>${g.d}</small></span>${c?`<span class="st">${c}/${L.length}</span>`:''}</button>`}).join('');
+}
+function home(){
+ const n=L.filter(l=>done[key(l)]!=null).length;
+ return hero('happy',`${LANGS[S.g].n}, buena elección. ${n?`Llevas ${n} de ${L.length} lecciones.`:'Elige una lección para empezar.'} Tienes ${xp()} puntos y tu rango es ${rango()}.`)+
+ recCard()+[1,2,3].map(v=>{const ls=L.map((l,i)=>[l,i]).filter(x=>(x[0].lv||1)===v),f=ls.filter(x=>done[key(x[0])]!=null).length;return `<h3 class="lv">${NIV[v-1][0]}<small>${NIV[v-1][1]} · ${f}/${ls.length}</small></h3>`+ls.map(([l,i])=>{const d=done[key(l)];return `<button class="lesson" data-act="open" data-i="${i}"><span class="em">${l.e}</span><span><b>${l.t}</b><small>${l.s}</small></span>${d!=null?`<span class="st">${d}/${l.qs.length}</span>`:''}</button>`}).join('')}).join('')+`<h3 class="lv">Práctica<small>Pon a prueba lo aprendido</small></h3><button class="lesson" data-act="exam"><span class="em">🎓</span><span><b>Examen final</b><small>${L.length} preguntas mezcladas de todos los niveles</small></span>${done[S.g+'-exam']!=null?`<span class="st">${done[S.g+'-exam']}/${L.length}</span>`:''}</button><button class="lesson" data-act="retos"><span class="em">💻</span><span><b>Retos de código</b><small>Escribe tu código y Kit lo revisa</small></span><span class="st">${RETOS.filter(r=>done[S.g+'-r'+r.id]).length}/${RETOS.length}</span></button><button class="lesson" data-act="lab"><span class="em">🧪</span><span><b>Laboratorio</b><small>Escribe y ejecuta cualquier programa</small></span></button>${CAP.persist?`<button class="lesson" data-act="rank"><span class="em">🏆</span><span><b>Ranking</b><small>Calculado por Python con todos los usuarios</small></span></button>`:''}`;
+}
+function intro(){
+ const l=L[S.l];
+ return hero('ok',l.i+' '+l.n[S.g])+`<p class="hint">Así se ve en ${LANGS[S.g].n}:</p><div class="card"><pre>${esc(l.c[S.g])}</pre></div><button class="btn" data-act="start">Empezar quiz</button><button class="btn alt" data-act="home">Volver</button>`;
+}
+function quiz(){
+ const l=cur(),q=l.qs[S.q],n=l.qs.length,ok=S.sel===q.a;
+ const opts=q.o.map((t,i)=>{let c='opt';if(S.chk){if(i===q.a)c+=' ok';else if(i===S.sel)c+=' bad'}else if(i===S.sel)c+=' on';
+  return `<button class="${c}" data-act="pick" data-i="${i}" ${S.chk?'disabled':''}><b>${LET[i]}</b><span>${esc(t)}</span></button>`}).join('');
+ return `<div class="prog"><button class="x" data-act="home" aria-label="Salir">✕</button><div class="bar"><i style="width:${(S.q+(S.chk?1:0))/n*100}%"></i></div><span>${S.q+1} de ${n}</span></div>
+ <div class="card"><h2>${q.q}</h2>${q.c?`<pre>${esc(q.c[S.g])}</pre>`:''}<p class="hint">Selecciona una:</p>${opts}</div>
+ ${S.chk?`<div class="fb ${ok?'g':'r'}"><div class="mini">${kit(ok?'happy':'sad')}</div><p><b>${ok?'¡Correcto!':'Casi.'}</b> ${ok?'':'La correcta es la '+LET[q.a]+'. '}${q.w}</p></div>`:''}
+ <button class="btn" data-act="${S.chk?'next':'check'}" ${!S.chk&&S.sel==null?'disabled':''}>${S.chk?(S.q+1<n?'Siguiente':'Ver resultado'):'Comprobar'}</button>`;
+}
+function result(){
+ const l=cur(),n=l.qs.length,p=S.score/n;
+ const msg=p>=.67?'¡Excelente! Ya dominas esta lección.':p>=.34?'Vas bien. Repasa la lección y vuelve a intentarlo.':'No pasa nada, así se aprende. Léela otra vez y reintenta.';
+ return hero(p>=.67?'happy':p>=.34?'ok':'sad',msg)+`<div class="card" style="text-align:center"><p class="big">${S.score} de ${n}</p><p>respuestas correctas</p><p><b>${S.gain?`+${S.gain} puntos ⭐`:'Supera tu mejor marca para ganar más puntos.'}</b></p></div><button class="btn" data-act="start">Repetir quiz</button><button class="btn alt" data-act="home">Más lecciones</button>`;
+}
+let CHK=false;
+const API=(ruta,op={})=>fetch(ruta,{...op,headers:{'X-Kit':'1',...(op.headers||{})}}).then(r=>{if(r.ok)SRV=true;return r}).finally(()=>{CHK=true});
+function runJS(code){return new Promise(res=>{
+ try{
+  const src='const __o=[];const console={log:(...a)=>__o.push(a.map(String).join(" "))};try{\n'+code+'\n}catch(e){__o.push("ERROR: "+e.message)}\npostMessage(__o);';
+  const w=new Worker(URL.createObjectURL(new Blob([src])));
+  const t=setTimeout(()=>{w.terminate();res({ok:false,salida:'',error:'Tiempo agotado: ¿hay un ciclo infinito?'})},3000);
+  w.onmessage=e=>{clearTimeout(t);w.terminate();const o=e.data,er=o.find(x=>x.startsWith('ERROR: '));res({ok:!er,salida:o.filter(x=>x!==er).join('\n'),error:er?er.slice(7):''})};
+  w.onerror=e=>{clearTimeout(t);w.terminate();res({ok:false,salida:'',error:e.message||'Error de sintaxis'})};
+ }catch(e){res({ok:false,salida:'',error:'Tu navegador no pudo ejecutar el código.'})}
+})}
+function runPy(code){return new Promise(res=>{
+ try{
+  const src='importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");onmessage=async e=>{try{const py=await loadPyodide();const o=[];py.setStdout({batched:s=>o.push(s)});py.setStderr({batched:s=>o.push(s)});await py.runPythonAsync(e.data);postMessage({ok:true,salida:o.join("\\n"),error:""})}catch(err){postMessage({ok:false,salida:"",error:String(err.message||err)})}};';
+  const w=new Worker(URL.createObjectURL(new Blob([src])));
+  const t=setTimeout(()=>{w.terminate();res({ok:false,salida:'',error:'Tiempo agotado: ¿ciclo infinito? (la primera vez Python tarda en cargar; revisa también tu internet).'})},40000);
+  w.onmessage=e=>{clearTimeout(t);w.terminate();res(e.data)};
+  w.onerror=()=>{clearTimeout(t);w.terminate();res({ok:false,salida:'',error:'No pude cargar Python en el navegador. Revisa tu conexión.'})};
+  w.postMessage(code);
+ }catch(e){res({ok:false,salida:'',error:'Tu navegador no pudo ejecutar Python.'})}
+})}
+async function correr(prog,g){
+ if(g==='js')return runJS(prog);
+ if(g==='py'&&!CAP.python)return runPy(prog);
+ if(g==='java'&&CHK&&!CAP.jdk)return {ok:false,salida:'',error:'Java no se puede ejecutar en este sitio. Usa la versión local del proyecto (iniciar.bat o iniciar.sh).'};
+ try{const r=await API('/api/ejecutar?lang='+g,{method:'POST',body:prog});return await r.json()}
+ catch(e){return {ok:false,salida:'',error:'No pude conectar con el servidor. Abre el sitio con iniciar.bat o iniciar.sh.'}}
+}
+function armar(c,g,r){
+ const T=r.tests;
+ if(g==='py')return c+'\n\ndef _p(x):\n    print(str(x).lower() if isinstance(x, bool) else x)\n\n'+T.map(t=>`_p(${r.fn}(${t[0]}))`).join('\n')+'\n';
+ if(g==='java')return 'import java.util.*;\npublic class Main {\n'+c+'\n    public static void main(String[] args) {\n'+T.map(t=>`        System.out.println(${r.fn}(${t[0]}));`).join('\n')+'\n    }\n}\n';
+ return c+'\n'+T.map(t=>`console.log(${r.fn}(${t[0]}));`).join('\n')+'\n';
+}
+const LABST=P('print("Hola, mundo")\n','public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hola, mundo");\n    }\n}\n','console.log("Hola, mundo");\n');
+const AVISO=()=>CHK&&S.g==='java'&&!CAP.jdk?'<p class="hint">⚠ Java no se puede ejecutar en este sitio. Solo funciona en la versión local del proyecto.</p>':'';
+const EDITOR=g=>`<textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-label="Escribe tu código en ${LANGS[g].n}">${esc(S.code)}</textarea>`;
+function retos(){
+ return hero('ok','Escribe tu función y yo la pruebo de verdad con varios casos. El código se ejecuta en el servidor.')+
+ RETOS.map((r,i)=>`<button class="lesson" data-act="reto" data-i="${i}"><span class="em">${r.e}</span><span><b>${r.t}</b><small>${NIV[r.lv-1][0]} · ${r.x} puntos</small></span>${done[S.g+'-r'+r.id]?'<span class="st">✓</span>':''}</button>`).join('')+`<button class="btn alt" data-act="home">Volver</button>`;
+}
+function reto(){
+ const r=RETOS[S.r],R=S.res;
+ const filas=R&&R.rows?`<div class="card"><pre>${R.rows.map(x=>(x.ok?'✓ ':'✗ ')+esc(x.t)+(x.ok?' → '+esc(x.e):'   esperado '+esc(x.e)+', obtuvo '+esc(x.g))).join('\n')}</pre></div>`:'';
+ const err=R&&R.err?`<div class="card"><pre>${esc(R.err)}</pre></div>`:'';
+ return `<h2>${r.t}</h2><div class="card"><p style="margin:0">${r.d}</p></div>${AVISO()}${EDITOR(S.g)}
+ ${R?`<div class="fb ${R.ok?'g':'r'}"><div class="mini">${kit(R.ok?'happy':'sad')}</div><p><b>${R.ok?'¡Muy bien!':'Casi.'}</b> ${R.msg}${R.gain?` Ganaste ${R.gain} puntos.`:''}</p></div>${filas}${err}`:''}
+ ${S.sol?`<p class="hint">Una posible solución:</p><div class="card"><pre>${esc(r.sol[S.g])}</pre></div>`:''}
+ <button class="btn" data-act="rev" ${S.busy?'disabled':''}>${S.busy?'Ejecutando…':'Ejecutar pruebas'}</button>
+ ${S.sol?'':'<button class="btn alt" data-act="sol">Ver una solución</button>'}
+ <button class="btn alt" data-act="retos">Volver a los retos</button>`;
+}
+async function revisar(st){
+ const r=RETOS[st.r],c=st.code||'';
+ if(!c.trim()){st.res={ok:false,msg:'Escribe tu código antes de ejecutar las pruebas.'};return}
+ const o=await correr(armar(c,st.g,r),st.g);
+ if(!o.ok){st.res={ok:false,msg:'Tu código tiene un error.',err:o.error||o.salida};return}
+ const ls=o.salida.trim().split(/\r?\n/).slice(-r.tests.length);
+ const rows=r.tests.map((t,i)=>({t:`${r.fn}(${t[0]})`,e:t[1],g:(ls[i]===undefined?'(sin salida)':ls[i]).trim()}));
+ rows.forEach(x=>x.ok=x.g===x.e);
+ const rec=!!r.rec&&(c.match(new RegExp('\\b'+r.fn+'\\s*\\(','g'))||[]).length<2;
+ const ok=rows.every(x=>x.ok)&&!rec;
+ st.res={ok,rows,msg:ok?'Pasaron todas las pruebas.':rec?'Las pruebas pasan, pero la función debe llamarse a sí misma (recursión).':`Fallaron ${rows.filter(x=>!x.ok).length} de ${rows.length} pruebas.`};
+ if(ok){const k=st.g+'-r'+r.id;if(!done[k]){done[k]=1;done._xp=xp()+r.x;st.res.gain=r.x;save()}}
+}
+function lab(){
+ const o=S.out;
+ return `<h2>Laboratorio</h2><p class="hint">Escribe cualquier programa en ${LANGS[S.g].n} y ejecútalo de verdad.${S.g==='java'?' En Java usa la clase Main.':''}</p>${AVISO()}${EDITOR(S.g)}
+ <button class="btn" data-act="run" ${S.busy?'disabled':''}>${S.busy?'Ejecutando…':'Ejecutar'}</button>
+ ${o?`<div class="card"><pre>${esc(((o.salida||'')+(o.error?((o.salida&&!o.salida.endsWith('\n'))?'\n':'')+'⚠ '+o.error:''))||'(sin salida)')}</pre></div>`:''}
+ <button class="btn alt" data-act="home">Volver</button>`;
+}
+function rank(){
+ return hero('happy','Este ranking lo calcula el servicio de Python con el progreso de todos los usuarios del servidor.')+
+ (S.rk===null?'<p class="hint">Cargando…</p>':S.rk.length?S.rk.map((u,i)=>`<div class="lesson"><span class="em">${['🥇','🥈','🥉'][i]||(i+1)+'.'}</span><span><b>${esc(u.usuario)}</b><small>${u.rango} · ${u.lecciones} lecciones</small></span><span class="st">⭐ ${u.xp}</span></div>`).join(''):'<p class="hint">Aún no hay datos. ¿Está encendido el servicio de Python?</p>')+
+ `<button class="btn alt" data-act="home">Volver</button>`;
+}
+function user(){
+ return hero('happy','¡Hola! Soy Kit. ¿Cómo te llamas? Así guardo tu progreso.')+`<input id="nom" class="sel" placeholder="Tu nombre" maxlength="20" autocomplete="off" aria-label="Tu nombre"><button class="btn" data-act="nombre">Entrar</button>`;
+}
+async function salud(){
+ try{const r=await API('/api/salud');if(r.ok){const d=await r.json();CAP={ok:true,python:!!d.python,jdk:!!d.jdk,persist:!!d.persistencia,nube:!!d.nube}}}catch(e){}
+}
+function recCard(){
+ if(!REC||!REC.leccion||REC.lang!==S.g)return '';
+ const i=L.findIndex(l=>l.id===REC.leccion);
+ return `<button class="lesson" data-act="${i>=0?'open':'exam'}" data-i="${i}"><span class="em">🧠</span><span><b>Python te recomienda: ${i>=0?L[i].t:'Examen final'}</b><small>${esc(REC.motivo)}</small></span></button>`;
+}
+async function cargarRec(){
+ try{if(CAP.nube){const r=await API('/api/recomendar?lang='+S.g,{method:'POST',body:JSON.stringify(done)});REC=await r.json()}else if(CAP.persist){const r=await API('/api/recomendar?usuario='+encodeURIComponent(USER)+'&lang='+S.g);REC=await r.json()}else REC=null}catch(e){REC=null}
+ if(S.v==='home')render();
+}
+async function cargarProgreso(){
+ if(!CAP.persist)return;
+ try{const r=await API('/api/progreso?usuario='+encodeURIComponent(USER));const d=await r.json();
+  if(d&&Object.keys(d).length)done=d;else if(Object.keys(done).length)save()}catch(e){}
+}
+function render(){
+ const view={user,lang:langs,home,intro,quiz,result,retos,reto,lab,rank}[S.v]();
+ const g=S.g?`<button class="icon" data-act="lang" aria-label="Cambiar de lenguaje">${LANGS[S.g].e} ${LANGS[S.g].n}</button>`:'';
+ let sel='';
+ if(voz)sel=voces.length?`<select class="sel" data-act="vozsel" aria-label="Voz de Kit">${voces.map((v,i)=>`<option value="${i}" ${v===vozSel?'selected':''}>${esc(v.name)}</option>`).join('')}</select>`:'<p class="hint">No encontré voces en español en este dispositivo. Instala una en los ajustes de voz del sistema.</p>';
+ app.innerHTML=`<div class="top"><span class="brand">🦊 Kit</span>${g}<span class="icon">⭐ ${xp()}</span><button class="icon" data-act="voz" aria-label="Activar o desactivar la voz">${voz?'🔊':'🔇'}</button></div>${sel}${CHK&&!CAP.jdk&&S.v!=='user'?'<p class="hint">Versión en línea: Python y JavaScript se ejecutan en tu navegador; Java solo en la versión local del proyecto.</p>':''}${view}`;
+ const b=app.querySelector('.bubble');if(b&&S.v!=='quiz')say(b.textContent);
+}
+app.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b||b.tagName==='SELECT')return;
+ const a=b.dataset.act,i=+b.dataset.i,l=cur();
+ if(a==='voz'){voz=!voz;if(voz&&!voces.length&&'speechSynthesis' in window)cargarVoces();if(!voz)try{speechSynthesis.cancel()}catch(x){}hablando=false;render();return}
+ if(a==='exam'){S={v:'quiz',g:S.g,l:0,ex:mkExam(),q:0,sel:null,chk:false,score:0}}
+ else if(a==='retos'){S.v='retos'}
+ else if(a==='reto'){S={v:'reto',g:S.g,r:i,code:RETOS[i].st[S.g],res:null,sol:false}}
+ else if(a==='sol'){S.sol=true}
+ else if(a==='rev'){if(S.busy)return;const st=S;st.busy=true;render();revisar(st).then(()=>{st.busy=false;if(S===st){render();say(st.res.ok?'¡Muy bien! Pasaron todas las pruebas.':st.res.msg)}});return}
+ else if(a==='lab'){S={v:'lab',g:S.g,code:LABST[S.g],out:null,busy:false}}
+ else if(a==='run'){if(S.busy)return;const st=S;st.busy=true;render();correr(st.code,st.g).then(o=>{st.out=o;st.busy=false;if(S===st)render()});return}
+ else if(a==='rank'){S.v='rank';S.rk=null;render();API('/api/ranking').then(r=>r.json()).then(d=>{S.rk=Array.isArray(d)?d:[];if(S.v==='rank')render()}).catch(()=>{S.rk=[];if(S.v==='rank')render()});return}
+ else if(a==='nombre'){const v=(document.getElementById('nom').value||'').trim().slice(0,20);if(!v)return;USER=v;try{localStorage.setItem('kit-usuario',USER)}catch(x){}done={};try{done=JSON.parse(localStorage.getItem('kit-progreso-'+USER)||'{}')}catch(x){}cargarProgreso().then(()=>{S={v:'lang',g:null,l:0,q:0,sel:null,chk:false,score:0};render()});return}
+ else if(a==='setlang'){S={v:'home',g:b.dataset.k,l:0,q:0,sel:null,chk:false,score:0};save().then(cargarRec)}
+ else if(a==='lang'){try{speechSynthesis.cancel()}catch(x){}S.v='lang'}
+ else if(a==='open'){S={v:'intro',g:S.g,l:i,q:0,sel:null,chk:false,score:0}}
+ else if(a==='home'){try{speechSynthesis.cancel()}catch(x){}S.v='home';save().then(cargarRec)}
+ else if(a==='start'){S={v:'quiz',g:S.g,l:S.l,ex:S.ex?mkExam():null,q:0,sel:null,chk:false,score:0}}
+ else if(a==='pick'){if(!S.chk)S.sel=i}
+ else if(a==='check'){S.chk=true;const q=l.qs[S.q],ok=S.sel===q.a;if(ok)S.score++;render();say((ok?'¡Correcto! ':'Casi. ')+q.w);return}
+ else if(a==='next'){if(S.q+1<l.qs.length){S.q++;S.sel=null;S.chk=false}else{const pv=done[key(l)]||0,gn=Math.max(0,S.score-pv)*10*(l.lv||1)+(S.score===l.qs.length&&pv<l.qs.length?20:0);done._xp=xp()+gn;S.gain=gn;done[key(l)]=Math.max(pv,S.score);save();S.v='result'}}
+ render();
+});
+app.addEventListener('change',e=>{
+ if(e.target.dataset.act!=='vozsel')return;
+ vozSel=voces[+e.target.value]||vozSel;
+ try{localStorage.setItem('kit-voz',vozSel.name)}catch(x){}
+ render();if(S.v==='quiz')say('Hola, soy Kit. Esta es mi voz.');
+});
+app.addEventListener('input',e=>{if(e.target.id==='ed')S.code=e.target.value});
+(async()=>{
+ try{USER=localStorage.getItem('kit-usuario')||''}catch(e){}
+ if(USER){try{done=JSON.parse(localStorage.getItem('kit-progreso-'+USER)||'{}')}catch(e){done={}}S.v='lang'}else{S.v='user';done={}}
+ render();
+ await salud();
+ render();
+ if(USER){await cargarProgreso();render()}
+})();
+</script>
+</body>
+</html>
