@@ -1,22 +1,5 @@
-# Kit: plataforma web para aprender a programar (Java + Python)
-
-![CI](https://github.com/TU_USUARIO/TU_REPO/actions/workflows/ci.yml/badge.svg)
 
 **Demo en línea (Vercel):** https://TU_PROYECTO.vercel.app
-
-## Publicar en Vercel
-1. Sube el proyecto a GitHub (repositorio nuevo):
-   ```
-   git init
-   git add .
-   git commit -m "Proyecto final: Kit"
-   git branch -M main
-   git remote add origin https://github.com/TU_USUARIO/TU_REPO.git
-   git push -u origin main
-   ```
-2. En https://vercel.com: **Add New → Project → Import** tu repositorio → *Framework Preset*: **Other** → **Deploy**.
-   No hace falta comando de build: `vercel.json` ya indica que la página está en `public/`.
-3. Vercel te da una URL como `tu-proyecto.vercel.app`.
 
 ### Qué funciona en Vercel y qué no
 | | En Vercel (en línea) | Versión local (`iniciar.bat` / `iniciar.sh`) |
@@ -32,15 +15,6 @@ Vercel solo ejecuta páginas estáticas y funciones en Node, Python, Go y Ruby; 
 Para tener Java también en línea habría que usar otro servicio que acepte Docker (Render, Railway o Fly.io).
 No se incluye porque ejecutar código ajeno en un servidor público necesita aislamiento (contenedores) y es un riesgo si se hace mal.
 Por eso el código Python se ejecuta en el navegador y no en el servidor de Vercel.
-
-## Cómo ejecutarlo
-Requisitos: **JDK 11 o superior** (con `javac`) y **Python 3.8 o superior** en el PATH.
-
-- Windows: doble clic en `iniciar.bat`
-- Mac / Linux: `./iniciar.sh`
-
-Se abre el navegador en http://localhost:8080 (si no, entra tú). Para detenerlo: `Ctrl+C`.
-Puerto distinto: `./iniciar.sh 9000`.
 
 ## Arquitectura
 ```
