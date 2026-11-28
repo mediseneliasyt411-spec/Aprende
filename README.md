@@ -1,5 +1,5 @@
 
-**Demo en línea (Vercel):** https://TU_PROYECTO.vercel.app
+**Demo en línea (Vercel):** https://aprende-beryl.vercel.app/
 
 ### Qué funciona en Vercel y qué no
 | | En Vercel (en línea) | Versión local (`iniciar.bat` / `iniciar.sh`) |
